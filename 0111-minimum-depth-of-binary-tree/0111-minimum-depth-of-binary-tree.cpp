@@ -16,14 +16,25 @@ public:
             return 0 ;
         }
         
-        if(root->left==NULL){
-            return 1+minDepth(root->right);
+        queue<pair<TreeNode*,int>> q ;
+        q.push({root,1});
+
+        while(!q.empty()){
+            auto [node,depth] = q.front();
+            q.pop();
+
+            if(node->left==NULL && node->right==NULL){
+                return depth;
+            }
+
+            if(node->left!=NULL){
+                q.push({node->left,depth+1});
+            }
+            if(node->right!=NULL){
+                q.push({node->right,depth+1});
+            }
         }
 
-        if(root->right==NULL){
-            return 1 + minDepth(root->left);
-        }
-
-        return min(minDepth(root->left),minDepth(root->right))+1; 
+        return 0 ;
     }
 };
